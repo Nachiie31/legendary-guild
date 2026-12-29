@@ -1,0 +1,16 @@
+.lg-hero { position:relative; overflow:hidden; isolation:isolate; min-height:calc(100vh - 100px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:24px 16px; border:1px solid #5a2a12; border-radius:16px; text-align:center; background:radial-gradient(ellipse at 50% 110%, #7a1800 0%, #2a0a06 40%, #0b0c11 75%); }
+.lg-badge { position:relative; width:min(520px, 90%); animation:lg-enter .9s cubic-bezier(.2,1.4,.4,1) both, lg-float 4s ease-in-out .9s infinite; }
+.lg-badge::before { content:''; position:absolute; inset:-12%; z-index:-1; background:radial-gradient(closest-side, rgb(255 140 0 / .55), transparent); animation:lg-pulse 2.4s ease-in-out infinite; }
+.lg-badge img { display:block; width:100%; height:auto; filter:drop-shadow(0 0 18px rgb(255 90 0 / .7)); }
+.lg-shine { position:absolute; inset:0; background:linear-gradient(110deg, transparent 42%, rgb(255 255 255 / .85) 50%, transparent 58%) no-repeat; background-size:250% 100%; -webkit-mask:url(/badge.png) center / contain no-repeat; mask:url(/badge.png) center / contain no-repeat; animation:lg-sweep 3.5s ease-in-out infinite; }
+.lg-hero h1 { font-size:clamp(30px, 7vw, 64px); font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:2px; margin:0; line-height:1.15; padding:0 8px; background:linear-gradient(90deg,#ff2a00,#ffb000,#fff36b,#ffb000,#ff2a00); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 12px rgb(255 100 0 / .6)); animation:lg-flow 3s linear infinite; }
+.lg-music { background:rgb(0 0 0 / .5); color:#ffd166; border-color:#ffb000; border-radius:99px; }
+.lg-embers { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.lg-embers span { position:absolute; top:100%; aspect-ratio:1; border-radius:50%; background:#ffb347; box-shadow:0 0 8px 2px #ff5a00; animation:lg-rise linear infinite; }
+@keyframes lg-enter { from { opacity:0; scale:.3; } to { opacity:1; scale:1; } }
+@keyframes lg-float { 50% { translate:0 -14px; } }
+@keyframes lg-pulse { 50% { opacity:.45; scale:1.08; } }
+@keyframes lg-sweep { from { background-position:150% 0; } 60%, to { background-position:-50% 0; } }
+@keyframes lg-flow { to { background-position:200% center; } }
+@keyframes lg-rise { from { transform:translate(0,0); opacity:1; } to { transform:translate(40px,-95vh); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .lg-badge, .lg-badge::before, .lg-hero h1 { animation:none; } .lg-embers, .lg-shine { display:none; } }
