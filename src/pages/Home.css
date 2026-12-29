@@ -1,4 +1,4 @@
-.lg-hero { position:relative; overflow:hidden; isolation:isolate; min-height:calc(100vh - 100px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:24px 16px; border:1px solid #5a2a12; border-radius:16px; text-align:center; background:radial-gradient(ellipse at 50% 110%, #7a1800 0%, #2a0a06 40%, #0b0c11 75%); }
+.lg-hero { position:relative; overflow:hidden; isolation:isolate; min-height:calc(100vh - 220px); margin-bottom:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:24px 16px; border:1px solid #5a2a12; border-radius:16px; text-align:center; background:radial-gradient(ellipse at 50% 110%, #7a1800 0%, #2a0a06 40%, #0b0c11 75%); }
 .lg-badge { position:relative; width:min(520px, 90%); animation:lg-enter .9s cubic-bezier(.2,1.4,.4,1) both, lg-float 4s ease-in-out .9s infinite; }
 .lg-badge::before { content:''; position:absolute; inset:-12%; z-index:-1; background:radial-gradient(closest-side, rgb(255 140 0 / .55), transparent); animation:lg-pulse 2.4s ease-in-out infinite; }
 .lg-badge img { display:block; width:100%; height:auto; filter:drop-shadow(0 0 18px rgb(255 90 0 / .7)); }
@@ -14,3 +14,12 @@
 @keyframes lg-flow { to { background-position:200% center; } }
 @keyframes lg-rise { from { transform:translate(0,0); opacity:1; } to { transform:translate(40px,-95vh); opacity:0; } }
 @media (prefers-reduced-motion:reduce) { .lg-badge, .lg-badge::before, .lg-hero h1 { animation:none; } .lg-embers, .lg-shine { display:none; } }
+.lg-champion { text-align:center; padding:24px 16px; border:1px solid #5a2a12; border-radius:16px; background:linear-gradient(#1c0a06, #0b0c11); }
+.lg-champion h2 { font-size:clamp(22px, 4vw, 32px); font-style:italic; text-transform:uppercase; letter-spacing:2px; color:#ffb000; text-shadow:0 0 14px rgb(255 90 0 / .7); margin-bottom:16px; }
+.lg-champion button { display:block; width:100%; padding:3px; border:0; border-radius:12px; cursor:zoom-in; overflow:hidden; background:linear-gradient(120deg,#ff2a00,#ffd166,#ff2a00); box-shadow:0 0 28px rgb(255 90 0 / .45); transition:box-shadow .3s, translate .3s; }
+.lg-champion button:hover { translate:0 -4px; box-shadow:0 0 44px rgb(255 140 0 / .75); }
+.lg-champion img { display:block; width:100%; height:auto; border-radius:10px; }
+.lg-champion p { margin:12px 0 0; color:var(--muted); font-size:13px; }
+.lg-viewer { margin:auto; padding:0; border:0; background:none; max-width:96vw; max-height:94vh; cursor:zoom-out; }
+.lg-viewer img { display:block; max-width:96vw; max-height:94vh; }
+.lg-viewer::backdrop { background:rgb(0 0 0 / .9); }

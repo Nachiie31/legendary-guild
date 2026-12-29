@@ -10,6 +10,7 @@ const embers = Array.from({ length: 36 }, () => ({
 
 export default function Home() {
   const audio = useRef<HTMLAudioElement>(null)
+  const viewer = useRef<HTMLDialogElement>(null)
   const [playing, setPlaying] = useState(false)
 
   // Try to start the music. Browsers usually block sound until the first tap or key press.
@@ -37,17 +38,31 @@ export default function Home() {
   }
 
   return (
-    <section className="lg-hero">
-      <div className="lg-embers" aria-hidden="true">
-        {embers.map((style, i) => <span key={i} style={style} />)}
-      </div>
-      <div className="lg-badge">
-        <img src="/badge.png" alt="Legendary Guild badge" />
-        <div className="lg-shine" aria-hidden="true" />
-      </div>
-      <h1>Legendary Guild</h1>
-      <button className="lg-music" onClick={toggle}>{playing ? '❚❚ Pause music' : '▶ Play music'}</button>
-      <audio ref={audio} src="/music.mp3" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-    </section>
+    <>
+      <section className="lg-hero">
+        <div className="lg-embers" aria-hidden="true">
+          {embers.map((style, i) => <span key={i} style={style} />)}
+        </div>
+        <div className="lg-badge">
+          <img src="/badge.png" alt="Legendary Guild badge" />
+          <div className="lg-shine" aria-hidden="true" />
+        </div>
+        <h1>Legendary Guild</h1>
+        <button className="lg-music" onClick={toggle}>{playing ? '❚❚ Pause music' : '▶ Play music'}</button>
+        <audio ref={audio} src="/music.mp3" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      </section>
+
+      <section className="lg-champion">
+        <h2>Hall of Champions</h2>
+        <button onClick={() => viewer.current?.showModal()} aria-label="View the champion picture full size">
+          <img src="/champion.jpg" alt="Legendary Guild members celebrating as champion" width="1672" height="941" />
+        </button>
+        <p>Tap the picture to view it larger</p>
+      </section>
+
+      <dialog ref={viewer} className="lg-viewer" onClick={() => viewer.current?.close()}>
+        <img src="/champion.jpg" alt="Legendary Guild champion, full size" />
+      </dialog>
+    </>
   )
 }
