@@ -48,3 +48,6 @@ details > * + * { margin-top:10px; }
   :root { --bg:#fff; --card:#fff; --line:#ccc; --text:#000; --muted:#555; --accent:#000; color-scheme:light; }
   nav, .no-print, button, textarea { display:none !important; }
 }
+.modal { margin:auto; width:min(360px, calc(100% - 32px)); background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:20px; }
+.modal::backdrop { background:rgb(0 0 0 / .65); }
+.modal .actions { justify-content:flex-end; margin-top:16px; }
