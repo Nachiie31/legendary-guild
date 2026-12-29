@@ -5,9 +5,9 @@
 //   hours : hours from kill to respawn (1.5 = 1 hour 30 minutes)
 export const BOSSES = [
   
-  { id: 'boss2', name: 'Guillotine Master', map: 'Middle Hole', hours: 10 },
-  { id: 'boss3', name: 'Guillotine Master', map: 'Prison 1', hours: 10 },
-  { id: 'boss4', name: 'Guillotine Master', map: 'Prison 2', hours: 10 },
+  { id: 'boss2', name: 'Guillotine Master', map: 'Middle Hole', hours: 8 },
+  { id: 'boss3', name: 'Guillotine Master', map: 'Prison 1', hours: 8 },
+  { id: 'boss4', name: 'Guillotine Master', map: 'Prison 2', hours: 8 },
 
   { id: 'boss5', name: 'Dark Arts Master', map: 'Leo B3', hours: 12 },
   { id: 'boss6', name: 'Corrupted Bumbero', map: 'Middle Hole', hours: 10 },
