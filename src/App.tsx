@@ -11,7 +11,7 @@ export default function App() {
   return (
     <>
       <nav>
-        <strong>Our Guild</strong>
+        <strong>Legendary Guild</strong>
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/boss-hunt">Boss Hunt</NavLink>
         <NavLink to="/events">Guild Events</NavLink>

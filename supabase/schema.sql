@@ -21,11 +21,10 @@ create table if not exists public.members (
 );
 create unique index if not exists members_name_key on public.members (lower(name));
 
-create table if not exists public.bosses (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  respawn_minutes int not null check (respawn_minutes > 0),
-  last_killed_at timestamptz
+-- Boss names, maps and hours are in src/bosses.ts. Only the kill time is saved here.
+create table if not exists public.boss_status (
+  boss_id text primary key,
+  killed_at timestamptz not null
 );
 
 -- Each hunt keeps its own copy of item and member names,
@@ -55,7 +54,7 @@ where not exists (select 1 from public.items);
 do $$
 declare t text;
 begin
-  foreach t in array array['guild','items','members','bosses','hunts','events'] loop
+  foreach t in array array['guild','items','members','boss_status','hunts','events'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "public read" on public.%I', t);
     execute format('drop policy if exists "admin write" on public.%I', t);
@@ -65,13 +64,9 @@ begin
   end loop;
 end $$;
 
--- Storage for the guild badge (images up to 2 MB)
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('guild', 'guild', true, 2097152, array['image/png','image/jpeg','image/webp','image/gif'])
-on conflict (id) do update set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+-- The badge is part of the website now, so file uploads are switched off
 drop policy if exists "admin upload badge" on storage.objects;
 drop policy if exists "upload badge" on storage.objects;
-create policy "upload badge" on storage.objects for insert to anon, authenticated with check (bucket_id = 'guild');
 
 -- Remove the old login pieces, if they exist
 drop function if exists public.is_admin();
