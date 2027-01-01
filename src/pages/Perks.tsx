@@ -128,11 +128,12 @@ export default function Perks() {
           <div className="scroll">
             <table className="perks">
               <thead>
-                <tr><th>Member</th><th>Class</th><th>Date joined</th><th>Status</th><th>Guild points</th><th>Perks given</th><th>Perks expire</th>{isAdmin && <th>Action</th>}</tr>
+                <tr><th>#</th><th>Member</th><th>Class</th><th>Date joined</th><th>Status</th><th>Guild points</th><th>Perks given</th><th>Perks expire</th>{isAdmin && <th>Action</th>}</tr>
               </thead>
               <tbody>
-                {members.map((m) => (
+                {members.map((m, i) => (
                   <tr key={m.id}>
+                    <td>{i + 1}</td>
                     <td><strong>{m.name}</strong></td>
                     <td>
                       {!isAdmin ? m.class ?? '—' : (
