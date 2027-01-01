@@ -2,3 +2,4 @@
 .perks input { width:145px; margin:0; padding:6px 8px; }
 .perks button { padding:6px 12px; font-size:13px; }
 .perks .actions { justify-content:flex-end; }
+.perks select { width:160px; margin:0; padding:6px 8px; }

@@ -11,8 +11,13 @@ type PerkMember = {
   perk_given_at: string | null
   perk_expires_at: string | null
   perk_points: number | null
+  class: string | null
 }
 type Ask = { action: 'give' | 'deactivate' | 'remove'; member: PerkMember }
+
+// Edit this list to add or rename classes.
+const CLASSES = ['Shaman/FS', 'Shaman/Hitter', 'Swordsman', 'Brawler/Setter', 'Brawler/Hitter', 'Archer/Setter', 'Archer/Hitter']
+const classOptions = CLASSES.map((c) => <option key={c} value={c}>{c}</option>)
 
 const WEEK = 7 * 24 * 60 * 60 * 1000
 const today = () => toLocalInput(new Date()).slice(0, 10)
@@ -27,6 +32,7 @@ export default function Perks() {
   const [members, setMembers] = useState<PerkMember[]>([])
   const [name, setName] = useState('')
   const [joined, setJoined] = useState(today)
+  const [memberClass, setMemberClass] = useState('')
   const [error, setError] = useState('')
   const [asking, setAsking] = useState<Ask | null>(null)
   const [now, setNow] = useState(Date.now())
@@ -69,8 +75,8 @@ export default function Perks() {
     const clean = name.trim()
     if (!clean) return
     if (members.some((m) => m.name.toLowerCase() === clean.toLowerCase())) return setError(`${clean} is already on the list.`)
-    const ok = await run(async () => check(await supabase.from('perk_members').insert({ name: clean, date_joined: joined || today() })))
-    if (ok) setName('')
+    const ok = await run(async () => check(await supabase.from('perk_members').insert({ name: clean, class: memberClass, date_joined: joined || today() })))
+    if (ok) { setName(''); setMemberClass('') }
   }
 
   const update = (id: string, patch: Partial<PerkMember>) =>
@@ -104,6 +110,12 @@ export default function Perks() {
 
       {isAdmin && <form className="card row" onSubmit={add}>
         <label>Member name<input required value={name} onChange={(e) => setName(e.target.value)} /></label>
+        <label>Class
+          <select required value={memberClass} onChange={(e) => setMemberClass(e.target.value)}>
+            <option value="" disabled>Choose a class</option>
+            {classOptions}
+          </select>
+        </label>
         <label>Date joined<input type="date" required value={joined} onChange={(e) => setJoined(e.target.value)} /></label>
         <button className="fit">Add member</button>
       </form>}
@@ -116,12 +128,21 @@ export default function Perks() {
           <div className="scroll">
             <table className="perks">
               <thead>
-                <tr><th>Member</th><th>Date joined</th><th>Status</th><th>Guild points</th><th>Perks given</th><th>Perks expire</th>{isAdmin && <th>Action</th>}</tr>
+                <tr><th>Member</th><th>Class</th><th>Date joined</th><th>Status</th><th>Guild points</th><th>Perks given</th><th>Perks expire</th>{isAdmin && <th>Action</th>}</tr>
               </thead>
               <tbody>
                 {members.map((m) => (
                   <tr key={m.id}>
                     <td><strong>{m.name}</strong></td>
+                    <td>
+                      {!isAdmin ? m.class ?? '—' : (
+                        <select aria-label={`Class for ${m.name}`} value={m.class ?? ''}
+                          onChange={(e) => update(m.id, { class: e.target.value })}>
+                          <option value="" disabled>Choose a class</option>
+                          {classOptions}
+                        </select>
+                      )}
+                    </td>
                     <td>
                       {!isAdmin ? m.date_joined : <input type="date" aria-label={`Date joined for ${m.name}`} key={m.date_joined} defaultValue={m.date_joined}
                         onBlur={(e) => e.target.value && e.target.value !== m.date_joined && update(m.id, { date_joined: e.target.value })} />}
