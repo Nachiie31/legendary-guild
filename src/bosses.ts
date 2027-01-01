@@ -22,6 +22,7 @@ export const BOSSES = [
   { id: 'boss15', name: 'Time Cutter', map: 'HB Left Wall', hours: 12 },
   { id: 'boss16', name: 'Eraser', map: 'HB Right Wall', hours: 12 },
   { id: 'boss17', name: 'Ultimate Destroyer', map: 'PTZ', hours: 24 },
-  { id: 'boss18', name: 'Cruel Jupiter', map: 'PY', hours: 12 },
+  { id: 'boss18', name: 'Sponge', map: 'HB UG', hours: 24 },
+  { id: 'boss19', name: 'Cruel Jupiter', map: 'PY', hours: 12 },
 
 ]

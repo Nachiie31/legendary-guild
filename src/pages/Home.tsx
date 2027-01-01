@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import './Home.css'
+import { useAuth } from '../auth'
+import Dashboard from './Dashboard'
 
 const embers = Array.from({ length: 36 }, () => ({
   left: `${Math.random() * 100}%`,
@@ -9,37 +11,21 @@ const embers = Array.from({ length: 36 }, () => ({
 }))
 
 export default function Home() {
-  const audio = useRef<HTMLAudioElement>(null)
   const viewer = useRef<HTMLDialogElement>(null)
-  const [playing, setPlaying] = useState(false)
+  const { loading, profile, isAdmin } = useAuth()
 
-  // Try to start the music. Browsers usually block sound until the first tap or key press.
-  useEffect(() => {
-    const player = audio.current!
-    player.volume = 0.5
-    const stopWaiting = () => {
-      window.removeEventListener('pointerdown', start)
-      window.removeEventListener('keydown', start)
-    }
-    function start(e?: Event) {
-      if ((e?.target as Element | undefined)?.closest?.('.lg-music')) return
-      player.play().then(stopWaiting).catch(() => {})
-    }
-    window.addEventListener('pointerdown', start)
-    window.addEventListener('keydown', start)
-    start()
-    return () => { stopWaiting(); player.pause() }
-  }, [])
-
-  function toggle() {
-    const player = audio.current!
-    if (player.paused) player.play().catch(() => {})
-    else player.pause()
-  }
+  if (loading) return <p>Loading…</p>
 
   return (
     <>
-      <section className="lg-hero">
+      {profile && !isAdmin && (
+        <p className="card" role="status">
+          {profile.role === 'rejected'
+            ? 'Your account was not approved. Ask your guild super admin.'
+            : 'Your account is waiting for the super admin to approve it.'}
+        </p>
+      )}
+      {isAdmin ? <Dashboard /> : <section className="lg-hero">
         <div className="lg-embers" aria-hidden="true">
           {embers.map((style, i) => <span key={i} style={style} />)}
         </div>
@@ -48,9 +34,7 @@ export default function Home() {
           <div className="lg-shine" aria-hidden="true" />
         </div>
         <h1>Legendary Guild</h1>
-        <button className="lg-music" onClick={toggle}>{playing ? '❚❚ Pause music' : '▶ Play music'}</button>
-        <audio ref={audio} src="/music.mp3" loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-      </section>
+      </section>}
 
       <section className="lg-champion">
         <h2>Hall of Champions</h2>
